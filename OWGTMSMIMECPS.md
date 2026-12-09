@@ -60,7 +60,7 @@ TLS server certificates are governed by the "OISTE/WISeKey Global Trust Model TL
 
 In this version, this document also covers the client authentication and document signing certificates issued by the CAs of [Appendix B](#appendix-b-ca-hierarchies). These use cases may be moved to a separate CP/CPS in a future version.
 
-From its effective date (section 1.2), this document and the OWGTM TLS CP/CPS together supersede the OISTE/WISeKey Global Trust Model CP/CPS version 4.2 (OID 2.16.756.5.14.7.1). Certificates issued before that date remain subject to the version in force when they were issued, as stated in [section 9.10.3](#9103-effect-of-termination-and-survival).
+From its effective date (section 1.2), this document and the OWGTM TLS CP/CPS together supersede the OISTE/WISeKey Global Trust Model CP/CPS version 4.2.1 (OID 2.16.756.5.14.7.1). Certificates issued before that date remain subject to the version in force when they were issued, as stated in [section 9.10.3](#9103-effect-of-termination-and-survival).
 
 **Organization of this document**
 
@@ -100,7 +100,7 @@ In particular, OISTE and WISeKey state their adherence to the latest published v
 | Effective date | 2026-12-15 **TO BE CONFIRMED** |
 | Location | https://github.com/OISTE/repository (file `OWGTMSMIMECPS.md`), linked from https://oiste.org/repository and https://wisekey.com/repository |
 | Authoritative format | The Markdown file `OWGTMSMIMECPS.md` published in the OISTE GitHub repository is the authoritative version of this document. The PDF rendering is provided for convenience only. |
-| Supersedes | OISTE/WISeKey Global Trust Model CP/CPS version 4.2 (OID 2.16.756.5.14.7.1), for the certificates within the scope of this document |
+| Supersedes | OISTE/WISeKey Global Trust Model CP/CPS version 4.2.1 (OID 2.16.756.5.14.7.1), for the certificates within the scope of this document |
 
 The OID of this document is stable and does not carry the version number. Each version is identified by the version number stated in this section and in [Appendix E](#appendix-e-version-history).
 
@@ -187,6 +187,7 @@ The CAs within the scope of this document serve the following Trust Purposes:
 
 | CA certificate | EKUs in the CA certificate | Trust Purpose |
 | --- | --- | --- |
+| WISeKey CertifyID Client ECC CA 2 | `id-kp-emailProtection` | Secure Email |
 | WISeKey CertifyID Client RSA CA 1, WISeKey CertifyID Client ECC CA 1 | `id-kp-emailProtection`, `id-kp-clientAuth` | Legacy S/MIME |
 | Cross-Certificates issued by OISTE WISeKey Global Root GB CA to OISTE Client Root RSA G1 and OISTE Client Root ECC G1 | `id-kp-emailProtection`, `id-kp-clientAuth` | Legacy S/MIME |
 | WISeKey CertifyID Personal GB CA 4 | `id-kp-emailProtection`, `id-kp-clientAuth` | Legacy S/MIME |
@@ -2455,6 +2456,7 @@ This appendix identifies every CA certificate within the scope of this document.
 | --- | --- | --- | --- |
 | CN=WISeKey CertifyID Client RSA CA 1, O=WISeKey, C=CH | OISTE Client Root RSA G1 | emailProtection, clientAuth | Active |
 | CN=WISeKey CertifyID Client ECC CA 1, O=WISeKey, C=CH | OISTE Client Root ECC G1 | emailProtection, clientAuth | Active |
+| CN=WISeKey CertifyID Client ECC CA 2, O=WISeKey, C=CH | OISTE Client Root ECC G1 | emailProtection | Active |
 | CN=OISTE Client Root RSA G1, O=OISTE Foundation, C=CH (Cross-Certificate) | OISTE WISeKey Global Root GB CA | emailProtection, clientAuth | Active |
 | CN=OISTE Client Root ECC G1, O=OISTE Foundation, C=CH (Cross-Certificate) | OISTE WISeKey Global Root GB CA | emailProtection, clientAuth | Active |
 | CN=WISeKey CertifyID Personal GB CA 3, O=WISeKey, C=CH | OISTE WISeKey Global Root GB CA | emailProtection, clientAuth, Microsoft Smart Card Logon, Microsoft Document Signing | Active; S/MIME issuance ceases on 2026-12-31 **TO BE CONFIRMED**. RSA 2048 key: no S/MIME issuance after 2027-09-15 in any case. |
@@ -2471,6 +2473,7 @@ This appendix identifies every CA certificate within the scope of this document.
 | OISTE WISeKey Global Root GA CA | `41C923866AB4CAD6B7AD578081582E020797A6CBDF4FFF78CE8396B38937D7F5` |
 | WISeKey CertifyID Client RSA CA 1 | `41F8755AEE782FF08D8EBB579ABC33C93E9E5613FC146F86A86E012860B54ADA` |
 | WISeKey CertifyID Client ECC CA 1 | `1F5233119B894DB95B4A3737397366457B566308CF8E30C4D2935EA7049013D0` |
+| WISeKey CertifyID Client ECC CA 2 | `40EE90F8C586CCB64827C6AD7487374B0B00CE8F573D8C98AB8CD47BD186EC7B` |
 | OISTE Client Root RSA G1 (Cross-Certificate) | `DF426697B907906C2C777BF74EE63A408F8D9ECF57C01D687755A3C931464AF5` |
 | OISTE Client Root ECC G1 (Cross-Certificate) | `1D857BFC6F90496DA7E50AB350A5AE31CB96F9A2C8E0DA5B283DEBB7223CF3EA` |
 | WISeKey CertifyID Personal GB CA 3 | `E5937790AA6915755C9A532B10C9610A07C9877C7C60E1B819A294207A3786F5` |
@@ -2525,7 +2528,7 @@ PUBLIC-ARCH.9 – OWGTM policy documents
 - 9.3 – reserved
 - 9.4 – reserved
 
-The identifier 2.16.756.5.14.7.1 identified the combined OWGTM CP/CPS up to version 4.2. It keeps its meaning as the Root CP identifier.
+The identifier 2.16.756.5.14.7.1 identified the combined OWGTM CP/CPS up to version 4.2.1. It keeps its meaning as the Root CP identifier.
 
 **CA/Browser Forum reserved policy identifiers used in the certificates within the scope of this document:**
 
@@ -2737,7 +2740,7 @@ These certificates are subject to the requirements of the Root under which they 
 
 | **VERSION** | **DATE** | **MODIFICATION** | **AUTHOR** |
 | --- | --- | --- | --- |
-| 5.0 | 2026-12-15 **TO BE CONFIRMED** | Split of the OWGTM CP/CPS v4.2: this document governs the S/MIME, client authentication and document signing certificates, and the OWGTM TLS CP/CPS governs the TLS server certificates. New document OID 2.16.756.5.14.9.2. Alignment with S/MIME BR v1.0.16, NCSSR v2.0.5, Mozilla Root Store Policy v3.1, Apple Root Program Policy v2.0, Microsoft Trusted Root Program Requirements v1.2, CCADB Policy v2.1 and the Adobe AATL Technical Requirements v2.0. Code Signing and Device certificates removed from the scope. | Pedro Fuentes |
+| 5.0 | 2026-12-15 **TO BE CONFIRMED** | Split of the OWGTM CP/CPS v4.2.1: this document governs the S/MIME, client authentication and document signing certificates, and the OWGTM TLS CP/CPS governs the TLS server certificates. New document OID 2.16.756.5.14.9.2. Alignment with S/MIME BR v1.0.16, NCSSR v2.0.5, Mozilla Root Store Policy v3.1, Apple Root Program Policy v2.0, Microsoft Trusted Root Program Requirements v1.2, CCADB Policy v2.1 and the Adobe AATL Technical Requirements v2.0. Code Signing and Device certificates removed from the scope. | Pedro Fuentes |
 
 ## Combined OWGTM CP/CPS (predecessor of this document)
 
@@ -2754,6 +2757,7 @@ These certificates are subject to the requirements of the Root under which they 
 | 4.1.3 | 26/2/2026 | Updated CA Hierarchies | Pedro Fuentes |
 | 4.1.4 | 31/3/2026 | Corrected typo about key generation | Pedro Fuentes |
 | 4.2 | 31/8/2026 | Wording improvements and alignment with CABF Baseline Requirements | Pedro Fuentes |
+| 4.2.1 | 8/12/2026 | Updated CA Hierarchies | Pedro Fuentes |
 
 ## Previous versions
 

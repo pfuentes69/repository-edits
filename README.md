@@ -13,7 +13,7 @@ The text shared by the OWGTM CP/CPS documents is kept identical. Run `python3 to
 
 ### Superseded CP/CPS
 
-1. [OWGTM CP/CPS v4.2](https://github.com/OISTE/repository/blob/main/OWGTMCPS.md) (combined CP/CPS, superseded from 2026-12-15 by the two documents above)
+1. [OWGTM CP/CPS v4.2.1](https://github.com/OISTE/repository/blob/main/OWGTMCPS.md) (combined CP/CPS, superseded from 2026-12-15 by the two documents above)
 
 ### Ecosystem-specific CP/CPS
 

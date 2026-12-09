@@ -58,7 +58,7 @@ This CP/CPS applies to:
 
 Certificates for S/MIME, client authentication and document signing are governed by the "OISTE/WISeKey Global Trust Model S/MIME and Client Certificates CP/CPS" (OID 2.16.756.5.14.9.2). The OISTE WISeKey Global Root GB CA is governed by both documents, each for its own branch of the hierarchy, as identified in [Appendix B](#appendix-b-ca-hierarchies).
 
-From its effective date (section 1.2), this document and the OWGTM S/MIME and Client Certificates CP/CPS together supersede the OISTE/WISeKey Global Trust Model CP/CPS version 4.2 (OID 2.16.756.5.14.7.1). Certificates issued before that date remain subject to the version in force when they were issued, as stated in [section 9.10.3](#9103-effect-of-termination-and-survival).
+From its effective date (section 1.2), this document and the OWGTM S/MIME and Client Certificates CP/CPS together supersede the OISTE/WISeKey Global Trust Model CP/CPS version 4.2.1 (OID 2.16.756.5.14.7.1). Certificates issued before that date remain subject to the version in force when they were issued, as stated in [section 9.10.3](#9103-effect-of-termination-and-survival).
 
 **Organization of this document**
 
@@ -98,7 +98,7 @@ In particular, OISTE and WISeKey state their adherence to the latest published v
 | Effective date | 2026-12-15 **TO BE CONFIRMED** |
 | Location | https://github.com/OISTE/repository (file `OWGTMTLSCPS.md`), linked from https://oiste.org/repository and https://wisekey.com/repository |
 | Authoritative format | The Markdown file `OWGTMTLSCPS.md` published in the OISTE GitHub repository is the authoritative version of this document. The PDF rendering is provided for convenience only. |
-| Supersedes | OISTE/WISeKey Global Trust Model CP/CPS version 4.2 (OID 2.16.756.5.14.7.1), for the certificates within the scope of this document |
+| Supersedes | OISTE/WISeKey Global Trust Model CP/CPS version 4.2.1 (OID 2.16.756.5.14.7.1), for the certificates within the scope of this document |
 
 The OID of this document is stable and does not carry the version number. Each version is identified by the version number stated in this section and in [Appendix E](#appendix-e-version-history).
 
@@ -177,7 +177,7 @@ The CAs within the scope of this document serve the following Trust Purposes:
 
 | CA certificate | EKUs in the CA certificate | Trust Purpose |
 | --- | --- | --- |
-| WISeKey CertifyID Server RSA CA 2, WISeKey CertifyID Server ECC CA 2, TuringSign RSA Secure CA 3, TuringSign ECC Secure CA 3 | `id-kp-serverAuth` | Server Authentication |
+| WISeKey CertifyID Server RSA CA 2, WISeKey CertifyID Server ECC CA 2, WISeKey CertifyID Server ECC CA 3, TuringSign RSA Secure CA 3, TuringSign ECC Secure CA 3, TuringSign ECC Secure CA 4 | `id-kp-serverAuth` | Server Authentication |
 | WISeKey CertifyID Server RSA CA 1, WISeKey CertifyID Server ECC CA 1 | `id-kp-serverAuth`, `id-kp-clientAuth` | Legacy TLS |
 | Cross-Certificates issued by OISTE WISeKey Global Root GB CA to OISTE Server Root RSA G1 and OISTE Server Root ECC G1 | `id-kp-serverAuth`, `id-kp-clientAuth` | Legacy TLS |
 | WISeKey CertifyID SSL GB CA 2, TuringSign RSA Secure CA 2, TuringSign ECC Secure CA 2, WISeKey CertifyID SSL GC CA 1 (legacy hierarchies, see Appendix B) | `id-kp-serverAuth`, `id-kp-clientAuth` | Legacy TLS |
@@ -2444,6 +2444,8 @@ This appendix identifies every CA certificate within the scope of this document.
 | CN=WISeKey CertifyID Server ECC CA 1, O=WISeKey, C=CH | OISTE Server Root ECC G1 | serverAuth, clientAuth | Active |
 | CN=WISeKey CertifyID Server ECC CA 2, O=WISeKey, C=CH | OISTE Server Root ECC G1 | serverAuth | Active |
 | CN=TuringSign ECC Secure CA 3, O=TuringSign Global SA, C=CH | OISTE Server Root ECC G1 | serverAuth | Active |
+| CN=WISeKey CertifyID Server ECC CA 3, O=WISeKey, C=CH | OISTE Server Root ECC G1 | serverAuth | Active |
+| CN=TuringSign ECC Secure CA 4, O=TuringSign Global SA, C=CH | OISTE Server Root ECC G1 | serverAuth | Active |
 | CN=OISTE Server Root RSA G1, O=OISTE Foundation, C=CH (Cross-Certificate) | OISTE WISeKey Global Root GB CA | serverAuth, clientAuth | Active |
 | CN=OISTE Server Root ECC G1, O=OISTE Foundation, C=CH (Cross-Certificate) | OISTE WISeKey Global Root GB CA | serverAuth, clientAuth | Active |
 | CN=WISeKey CertifyID SSL GB CA 2, O=WISeKey, C=CH | OISTE WISeKey Global Root GB CA | serverAuth, clientAuth | Issuance ceased on 2026-06-15 **TO BE CONFIRMED**; maintained for revocation services |
@@ -2468,6 +2470,8 @@ This appendix identifies every CA certificate within the scope of this document.
 | WISeKey CertifyID Server ECC CA 1 | `042FCAA086492C92FB02A82AC957489E5C61E47B6E9A6901BBB548A8AC88A380` |
 | WISeKey CertifyID Server ECC CA 2 | `4D9D5F52BBE26DB419698A4C7DDC268FBEF3A07915A712F0947FAAE96FB92E93` |
 | TuringSign ECC Secure CA 3 | `7AF2B5644C9FD0D1E73F58047DCF0F5346C6551A84D61A49FBC64B595ACEC72F` |
+| WISeKey CertifyID Server ECC CA 3 | `05C19F0AD395178E99FE3ED702B4FC6BE23D2FD482C7768DAB1FEE664192A297` |
+| TuringSign ECC Secure CA 4 | `85A0F363506DC5AB541A63C871B726B6243DD7599D60BD577D73D024CA852956` |
 | OISTE Server Root RSA G1 (Cross-Certificate) | `16921390648AC0CBD2BF2702699236A39F3B6048A35D2F0893DD9045883910C8` |
 | OISTE Server Root ECC G1 (Cross-Certificate) | `FB641643BA20B9638CEC998793140208E7770D87125DBF49ACA712EE1E516652` |
 | WISeKey CertifyID SSL GB CA 2 | `C8A610BA9417770D2C02DE22BCA8C56A428AF75E8E354EFA36C568221DDB7CFC` |
@@ -2511,7 +2515,7 @@ PUBLIC-ARCH.9 – OWGTM policy documents
 - 9.3 – reserved
 - 9.4 – reserved
 
-The identifier 2.16.756.5.14.7.1 identified the combined OWGTM CP/CPS up to version 4.2. It keeps its meaning as the Root CP identifier.
+The identifier 2.16.756.5.14.7.1 identified the combined OWGTM CP/CPS up to version 4.2.1. It keeps its meaning as the Root CP identifier.
 
 **CA/Browser Forum reserved policy identifiers used in the certificates within the scope of this document:**
 
@@ -2675,7 +2679,7 @@ In all cases, the serial numbers of new certificates contain at least 64 bits of
 
 | **VERSION** | **DATE** | **MODIFICATION** | **AUTHOR** |
 | --- | --- | --- | --- |
-| 5.0 | 2026-12-15 **TO BE CONFIRMED** | Split of the OWGTM CP/CPS v4.2: this document governs the TLS server certificates, and the OWGTM S/MIME and Client Certificates CP/CPS governs the S/MIME, client authentication and document signing certificates. New document OID 2.16.756.5.14.9.1. Alignment with TLS BR v2.3.1, EV Guidelines v2.0.4, NCSSR v2.0.5, Chrome Root Program Policy v1.8, Mozilla Root Store Policy v3.1, Apple Root Program Policy v2.0, Microsoft Trusted Root Program Requirements v1.2 and CCADB Policy v2.1. Code Signing and Device certificates removed from the scope. | Pedro Fuentes |
+| 5.0 | 2026-12-15 **TO BE CONFIRMED** | Split of the OWGTM CP/CPS v4.2.1: this document governs the TLS server certificates, and the OWGTM S/MIME and Client Certificates CP/CPS governs the S/MIME, client authentication and document signing certificates. New document OID 2.16.756.5.14.9.1. Alignment with TLS BR v2.3.1, EV Guidelines v2.0.4, NCSSR v2.0.5, Chrome Root Program Policy v1.8, Mozilla Root Store Policy v3.1, Apple Root Program Policy v2.0, Microsoft Trusted Root Program Requirements v1.2 and CCADB Policy v2.1. Code Signing and Device certificates removed from the scope. | Pedro Fuentes |
 
 ## Combined OWGTM CP/CPS (predecessor of this document)
 
@@ -2692,6 +2696,7 @@ In all cases, the serial numbers of new certificates contain at least 64 bits of
 | 4.1.3 | 26/2/2026 | Updated CA Hierarchies | Pedro Fuentes |
 | 4.1.4 | 31/3/2026 | Corrected typo about key generation | Pedro Fuentes |
 | 4.2 | 31/8/2026 | Wording improvements and alignment with CABF Baseline Requirements | Pedro Fuentes |
+| 4.2.1 | 8/12/2026 | Updated CA Hierarchies | Pedro Fuentes |
 
 ## Previous versions
 
